@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vyre — Cart</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <span class="logo" aria-hidden="true"></span>
+          <span>Vyre</span>
+        </a>
+
+        <div class="nav-center">
+          <form class="nav-search" id="navSearchForm" role="search">
+            <span aria-hidden="true">🔎</span>
+            <input id="navSearchInput" placeholder="Search handmade items…" />
+            <span class="hint">Enter</span>
+            <div class="suggest-panel" id="navSuggest" hidden></div>
+          </form>
+        </div>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a data-nav href="index.html">Home</a>
+          <a data-nav href="products.html">Shop</a>
+          <a data-nav href="messages.html">Messages</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div id="userChip"></div>
+          <a class="icon-btn" href="cart.html" style="position:relative" aria-label="Cart">
+            <span aria-hidden="true">🛒</span>
+            <span class="badge" id="cartBadge" style="display:none">0</span>
+          </a>
+          <button class="icon-btn hamburger" id="hamburgerBtn" type="button" aria-label="Menu">
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a data-nav href="index.html">Home</a>
+        <a data-nav href="products.html">Shop</a>
+        <a data-nav href="messages.html">Messages</a>
+        <a data-nav href="auth.html">Login / Signup</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Your cart</h2>
+          <p>Review items and proceed to checkout.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="panel">
+          <div id="cartEmpty" style="display:none; color:var(--muted)">Your cart is empty. <a class="btn" href="products.html">Go shopping</a></div>
+          <div id="cartList"></div>
+        </div>
+
+        <div class="panel">
+          <div style="font-weight:800; margin-bottom:10px">Summary</div>
+          <div class="row space" style="margin-bottom:8px">
+            <div style="color:var(--muted)">Subtotal</div>
+            <div id="subtotal"></div>
+          </div>
+          <div class="row space" style="margin-bottom:8px">
+            <div style="color:var(--muted)">Shipping</div>
+            <div id="shipping"></div>
+          </div>
+          <div class="row space" style="margin-bottom:12px">
+            <div style="color:var(--muted)">Total</div>
+            <div style="font-weight:900" id="total"></div>
+          </div>
+          <a class="btn primary" id="checkoutBtn" href="checkout.html">Checkout</a>
+          <button class="btn danger" id="clearBtn" type="button" style="margin-top:10px">Clear cart</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-wrap">
+    <div class="toast" id="toast">
+      <div class="title" data-toast-title></div>
+      <div class="desc" data-toast-desc></div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/cartPage.js"></script>
+</body>
+</html>

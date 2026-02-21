@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vyre — Login / Signup</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <span class="logo" aria-hidden="true"></span>
+          <span>Vyre</span>
+        </a>
+
+        <div class="nav-center">
+          <form class="nav-search" id="navSearchForm" role="search">
+            <span aria-hidden="true">🔎</span>
+            <input id="navSearchInput" placeholder="Search handmade items…" />
+            <span class="hint">Enter</span>
+            <div class="suggest-panel" id="navSuggest" hidden></div>
+          </form>
+        </div>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a data-nav href="index.html">Home</a>
+          <a data-nav href="products.html">Shop</a>
+          <a data-nav href="messages.html">Messages</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div id="userChip"></div>
+          <a class="icon-btn" href="cart.html" style="position:relative" aria-label="Cart">
+            <span aria-hidden="true">🛒</span>
+            <span class="badge" id="cartBadge" style="display:none">0</span>
+          </a>
+          <button class="icon-btn hamburger" id="hamburgerBtn" type="button" aria-label="Menu">
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a data-nav href="index.html">Home</a>
+        <a data-nav href="products.html">Shop</a>
+        <a data-nav href="messages.html">Messages</a>
+        <a data-nav href="auth.html">Login / Signup</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Login / Signup</h2>
+          <p>Buyer and seller accounts are supported (stored locally for this demo).</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <form class="panel" id="loginForm">
+          <div style="font-weight:800; margin-bottom:10px">Login</div>
+          <div class="field">
+            <div class="label">Email</div>
+            <input class="input" id="loginEmail" type="email" required />
+          </div>
+          <div class="field">
+            <div class="label">Password</div>
+            <input class="input" id="loginPassword" type="password" required />
+          </div>
+          <button class="btn primary" type="submit">Login</button>
+        </form>
+
+        <form class="panel" id="signupForm">
+          <div style="font-weight:800; margin-bottom:10px">Create account</div>
+          <div class="split">
+            <div class="field">
+              <div class="label">Name</div>
+              <input class="input" id="signupName" required />
+            </div>
+            <div class="field">
+              <div class="label">Role</div>
+              <select class="select" id="signupRole">
+                <option value="buyer">Buyer</option>
+                <option value="seller">Seller</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <div class="label">Email</div>
+            <input class="input" id="signupEmail" type="email" required />
+          </div>
+          <div class="field">
+            <div class="label">Password</div>
+            <input class="input" id="signupPassword" type="password" required />
+          </div>
+          <button class="btn" type="submit">Signup</button>
+          <div style="color:var(--muted); font-size:13px; margin-top:10px">
+            Demo accounts:
+            <div>buyer@vyre.local / buyer123</div>
+            <div>seller@vyre.local / seller123</div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-wrap">
+    <div class="toast" id="toast">
+      <div class="title" data-toast-title></div>
+      <div class="desc" data-toast-desc></div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/authPage.js"></script>
+</body>
+</html>

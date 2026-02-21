@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vyre — Messages</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <span class="logo" aria-hidden="true"></span>
+          <span>Vyre</span>
+        </a>
+
+        <div class="nav-center">
+          <form class="nav-search" id="navSearchForm" role="search">
+            <span aria-hidden="true">🔎</span>
+            <input id="navSearchInput" placeholder="Search handmade items…" />
+            <span class="hint">Enter</span>
+            <div class="suggest-panel" id="navSuggest" hidden></div>
+          </form>
+        </div>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a data-nav href="index.html">Home</a>
+          <a data-nav href="products.html">Shop</a>
+          <a data-nav href="messages.html">Messages</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div id="userChip"></div>
+          <a class="icon-btn" href="cart.html" style="position:relative" aria-label="Cart">
+            <span aria-hidden="true">🛒</span>
+            <span class="badge" id="cartBadge" style="display:none">0</span>
+          </a>
+          <button class="icon-btn hamburger" id="hamburgerBtn" type="button" aria-label="Menu">
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a data-nav href="index.html">Home</a>
+        <a data-nav href="products.html">Shop</a>
+        <a data-nav href="messages.html">Messages</a>
+        <a data-nav href="auth.html">Login / Signup</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Messages</h2>
+          <p>Chat with buyers/sellers about handmade items.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="panel">
+          <div style="font-weight:800; margin-bottom:10px">Threads</div>
+          <div id="threadList" style="display:flex; flex-direction:column; gap:10px"></div>
+          <div id="noThreads" style="display:none; color:var(--muted)">No threads yet. Open a product and message the seller.</div>
+        </div>
+
+        <div class="panel">
+          <div class="row space" style="margin-bottom:10px">
+            <div>
+              <div style="font-weight:800" id="chatTitle">Select a thread</div>
+              <div style="color:var(--muted); font-size:13px" id="chatSub"></div>
+            </div>
+            <a class="btn" id="viewProductBtn" href="#" style="display:none">View product</a>
+          </div>
+
+          <div id="chatLog" style="display:flex; flex-direction:column; gap:10px; max-height:420px; overflow:auto; padding-right:6px"></div>
+
+          <form id="chatForm" style="margin-top:12px; display:none">
+            <div class="field">
+              <div class="label">Message</div>
+              <textarea class="textarea" id="chatText" placeholder="Write a message..."></textarea>
+            </div>
+            <button class="btn primary" type="submit">Send</button>
+          </form>
+
+          <div id="authHint" style="display:none; color:var(--muted)">
+            Please <a class="btn" href="auth.html">login</a> to view and send messages.
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-wrap">
+    <div class="toast" id="toast">
+      <div class="title" data-toast-title></div>
+      <div class="desc" data-toast-desc></div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/messagesPage.js"></script>
+</body>
+</html>

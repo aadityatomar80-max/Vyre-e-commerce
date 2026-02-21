@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vyre — Product</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <span class="logo" aria-hidden="true"></span>
+          <span>Vyre</span>
+        </a>
+
+        <div class="nav-center">
+          <form class="nav-search" id="navSearchForm" role="search">
+            <span aria-hidden="true">🔎</span>
+            <input id="navSearchInput" placeholder="Search handmade items…" />
+            <span class="hint">Enter</span>
+            <div class="suggest-panel" id="navSuggest" hidden></div>
+          </form>
+        </div>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a data-nav href="index.html">Home</a>
+          <a data-nav href="products.html">Shop</a>
+          <a data-nav href="messages.html">Messages</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div id="userChip"></div>
+          <a class="icon-btn" href="cart.html" style="position:relative" aria-label="Cart">
+            <span aria-hidden="true">🛒</span>
+            <span class="badge" id="cartBadge" style="display:none">0</span>
+          </a>
+          <button class="icon-btn hamburger" id="hamburgerBtn" type="button" aria-label="Menu">
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a data-nav href="index.html">Home</a>
+        <a data-nav href="products.html">Shop</a>
+        <a data-nav href="messages.html">Messages</a>
+        <a data-nav href="auth.html">Login / Signup</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="row" style="justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap">
+        <div>
+          <a class="btn" href="products.html">← Back to shop</a>
+          <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <a href="products.html">Shop</a>
+            <span>/</span>
+            <span id="crumbTitle">Product</span>
+          </nav>
+        </div>
+      </div>
+
+      <div class="toolbar" style="margin-top:12px">
+        <div class="panel">
+          <div class="row" style="gap:12px; align-items:flex-start; flex-wrap:wrap">
+            <div style="flex:1; min-width:260px">
+              <div class="card" style="overflow:hidden">
+                <div class="thumb"><img id="mainImg" alt="" /></div>
+              </div>
+              <div class="row" id="thumbRow" style="margin-top:10px; gap:10px; flex-wrap:wrap"></div>
+            </div>
+            <div style="flex:1; min-width:260px">
+              <div class="row space" style="margin-bottom:6px">
+                <h2 id="title" style="margin:0"></h2>
+                <button class="wish-btn" id="wishBtn" type="button" aria-label="Save">❤</button>
+              </div>
+              <div class="row" style="gap:10px; flex-wrap:wrap; margin-bottom:10px">
+                <span class="pill" id="categoryPill"></span>
+                <span style="color:var(--muted); font-size:13px" id="tags"></span>
+              </div>
+              <div class="row space" style="margin-bottom:12px">
+                <div class="price" id="price"></div>
+                <div style="color:var(--muted); font-size:13px" id="seller"></div>
+              </div>
+
+              <div style="color:var(--muted); line-height:1.6" id="desc"></div>
+
+              <div class="row wrap" style="margin-top:14px">
+                <button class="btn primary" id="addBtn" type="button">Add to cart</button>
+                <button class="btn" id="msgBtn" type="button">Message seller</button>
+              </div>
+
+              <div class="panel" style="margin-top:14px">
+                <div style="font-weight:800; margin-bottom:8px">Seller info</div>
+                <div class="row space">
+                  <div>
+                    <div id="sellerName" style="font-weight:700"></div>
+                    <div id="sellerLoc" style="color:var(--muted); font-size:13px"></div>
+                  </div>
+                  <div class="pill" id="sellerRating"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="section-header" style="margin-top:0">
+            <div>
+              <h2>Recommended</h2>
+              <p>Similar and trending handmade items.</p>
+            </div>
+          </div>
+          <div class="grid" id="recGrid"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-wrap">
+    <div class="toast" id="toast">
+      <div class="title" data-toast-title></div>
+      <div class="desc" data-toast-desc></div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/productPage.js"></script>
+</body>
+</html>

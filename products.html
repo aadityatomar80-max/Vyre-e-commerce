@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vyre — Shop</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <span class="logo" aria-hidden="true"></span>
+          <span>Vyre</span>
+        </a>
+
+        <div class="nav-center">
+          <form class="nav-search" id="navSearchForm" role="search">
+            <span aria-hidden="true">🔎</span>
+            <input id="navSearchInput" placeholder="Search handmade items…" />
+            <span class="hint">Enter</span>
+            <div class="suggest-panel" id="navSuggest" hidden></div>
+          </form>
+        </div>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a data-nav href="index.html">Home</a>
+          <a data-nav href="products.html">Shop</a>
+          <a data-nav href="messages.html">Messages</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div id="userChip"></div>
+          <a class="icon-btn" href="cart.html" style="position:relative" aria-label="Cart">
+            <span aria-hidden="true">🛒</span>
+            <span class="badge" id="cartBadge" style="display:none">0</span>
+          </a>
+          <button class="icon-btn hamburger" id="hamburgerBtn" type="button" aria-label="Menu">
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a data-nav href="index.html">Home</a>
+        <a data-nav href="products.html">Shop</a>
+        <a data-nav href="messages.html">Messages</a>
+        <a data-nav href="auth.html">Login / Signup</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="section">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <h2>Shop handmade</h2>
+          <p>Filter by category, price, and keywords.</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="panel">
+          <div class="field">
+            <div class="label">Search</div>
+            <div style="position:relative">
+              <input class="input" id="searchInput" placeholder="Try: candle, indigo, ceramic..." autocomplete="off" />
+              <div class="suggest-panel" id="shopSuggest" hidden></div>
+            </div>
+          </div>
+          <div class="split">
+            <div class="field">
+              <div class="label">Category</div>
+              <select class="select" id="categorySelect"></select>
+            </div>
+            <div class="field">
+              <div class="label">Sort</div>
+              <select class="select" id="sortSelect">
+                <option value="relevance">Recommended</option>
+                <option value="price_asc">Price: Low to high</option>
+                <option value="price_desc">Price: High to low</option>
+                <option value="title_asc">Name: A → Z</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="field">
+            <div class="label">Minimum rating</div>
+            <select class="select" id="minRating">
+              <option value="0">Any</option>
+              <option value="4">4★ & above</option>
+              <option value="3">3★ & above</option>
+            </select>
+          </div>
+          <div class="split">
+            <div class="field">
+              <div class="label">Min price</div>
+              <input class="input" id="minPrice" type="number" min="0" placeholder="0" />
+            </div>
+            <div class="field">
+              <div class="label">Max price</div>
+              <input class="input" id="maxPrice" type="number" min="0" placeholder="100" />
+            </div>
+          </div>
+          <div class="row wrap">
+            <button class="btn" id="resetBtn" type="button">Reset</button>
+            <span style="color:var(--muted); font-size:13px" id="resultsCount"></span>
+          </div>
+        </div>
+
+        <div>
+          <div class="grid" id="productsGrid"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-wrap">
+    <div class="toast" id="toast">
+      <div class="title" data-toast-title></div>
+      <div class="desc" data-toast-desc></div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/productsPage.js"></script>
+</body>
+</html>

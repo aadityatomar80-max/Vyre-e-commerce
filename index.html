@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vyre — Handmade Marketplace</title>
+  <link rel="stylesheet" href="assets/css/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="nav">
+        <a class="brand" href="index.html">
+          <span class="logo" aria-hidden="true"></span>
+          <span>Vyre</span>
+        </a>
+
+        <div class="nav-center">
+          <form class="nav-search" id="navSearchForm" role="search">
+            <span aria-hidden="true">🔎</span>
+            <input id="navSearchInput" placeholder="Search handmade items…" />
+            <span class="hint">Enter</span>
+            <div class="suggest-panel" id="navSuggest" hidden></div>
+          </form>
+        </div>
+
+        <nav class="nav-links" aria-label="Primary">
+          <a data-nav href="index.html">Home</a>
+          <a data-nav href="products.html">Shop</a>
+          <a data-nav href="messages.html">Messages</a>
+        </nav>
+
+        <div class="nav-actions">
+          <div id="userChip"></div>
+          <a class="icon-btn" href="cart.html" style="position:relative" aria-label="Cart">
+            <span aria-hidden="true">🛒</span>
+            <span class="badge" id="cartBadge" style="display:none">0</span>
+          </a>
+          <button class="icon-btn hamburger" id="hamburgerBtn" type="button" aria-label="Menu">
+            <span aria-hidden="true">☰</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="mobile-menu" id="mobileMenu">
+        <a data-nav href="index.html">Home</a>
+        <a data-nav href="products.html">Shop</a>
+        <a data-nav href="messages.html">Messages</a>
+        <a data-nav href="auth.html">Login / Signup</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="banner">
+      <div class="container">
+        <div class="banner-grid">
+          <div class="banner-main">
+            <div class="banner-content">
+              <h1>Made by hand. Loved for years.</h1>
+              <p>
+                Shop artisan-crafted decor, ceramics, jewelry, and stationery. Support independent makers with every purchase.
+              </p>
+              <div class="hero-cta">
+                <a class="btn primary" href="products.html">Shop now</a>
+                <a class="btn" href="products.html?q=gift">Find gifts</a>
+              </div>
+            </div>
+          </div>
+          <div class="banner-side">
+            <div class="promo">
+              <div class="t">Free shipping over $50</div>
+              <div class="s">Limited-time offer on curated handmade essentials.</div>
+            </div>
+            <div class="promo">
+              <div class="t">Verified sellers</div>
+              <div class="s">Chat with makers and learn the story behind each item.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="categories">
+      <div class="container">
+        <div class="section-header" style="margin-top:0">
+          <div>
+            <h2>Shop by category</h2>
+            <p>Quick picks for your next find.</p>
+          </div>
+        </div>
+        <div class="cat-row" id="catRow"></div>
+      </div>
+    </section>
+
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div class="hero-card">
+            <h1>Handmade goods, crafted with care.</h1>
+            <p>
+              Discover small-batch candles, ceramics, jewelry, prints, and textiles—made by independent creators.
+            </p>
+            <div class="hero-cta">
+              <a class="btn primary" href="products.html">Browse products</a>
+              <a class="btn" href="auth.html">Become a seller</a>
+            </div>
+
+            <div class="kpi">
+              <div class="tile">
+                <div class="big" id="kpiItems">—</div>
+                <div class="small">Curated handmade items</div>
+              </div>
+              <div class="tile">
+                <div class="big" id="kpiCreators">—</div>
+                <div class="small">Independent creators</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-card">
+            <div class="row space" style="margin-bottom:8px">
+              <div>
+                <div style="font-weight:800">Recommended for you</div>
+                <div style="color:var(--muted); font-size:13px">Based on your browsing</div>
+              </div>
+              <a class="btn" href="products.html">Shop all</a>
+            </div>
+            <div class="grid" id="recGrid" style="grid-template-columns:repeat(2,1fr)"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>New arrivals</h2>
+            <p>Fresh drops from independent makers.</p>
+          </div>
+        </div>
+        <div class="grid" id="newArrivalsGrid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Trending today</h2>
+            <p>Popular items people are viewing right now.</p>
+          </div>
+        </div>
+        <div class="grid" id="trendingGrid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Recently viewed</h2>
+            <p>Pick up where you left off.</p>
+          </div>
+        </div>
+        <div class="grid" id="recentGrid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2>Featured handmade picks</h2>
+            <p>Clean design, craftsmanship, and delightful details.</p>
+          </div>
+        </div>
+        <div class="grid" id="featuredGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div style="font-weight:800">Vyre</div>
+          <div class="small">A lightweight handmade marketplace demo (HTML/CSS/JS).</div>
+        </div>
+        <div class="small">
+          Demo accounts:
+          <div>buyer@vyre.local / buyer123</div>
+          <div>seller@vyre.local / seller123</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-wrap">
+    <div class="toast" id="toast">
+      <div class="title" data-toast-title></div>
+      <div class="desc" data-toast-desc></div>
+    </div>
+  </div>
+
+  <script type="module" src="assets/js/homePage.js"></script>
+</body>
+</html>
